@@ -1,5 +1,5 @@
-from src.states import StateMeasured, State
-from src.sensor import SensorOutputDict
+from .states import StateMeasured, State
+from .sensor import SensorOutputDict
 
 from copy import deepcopy
 

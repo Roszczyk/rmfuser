@@ -1,7 +1,7 @@
 if __name__ == "__main__":
     from states import StateMeasured, State
 else:
-    from src.states import StateMeasured, State
+    from .states import StateMeasured, State
 
 
 class StateMeasured_with_BeliefInterval(StateMeasured):

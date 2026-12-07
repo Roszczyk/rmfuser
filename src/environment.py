@@ -1,4 +1,4 @@
-from src.states import State
+from .states import State
 
 import numpy as np
 import datetime 

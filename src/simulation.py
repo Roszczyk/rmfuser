@@ -1,8 +1,7 @@
-from src.environment import Environment
-from src.sensor import Sensor, SensorOutputDict
-from src.states import State, StateMeasured
+from .environment import Environment
+from .sensor import Sensor, SensorOutputDict
+from .states import State, StateMeasured
 
-import logging
 from copy import deepcopy
 
 class AccuracyCounter:
