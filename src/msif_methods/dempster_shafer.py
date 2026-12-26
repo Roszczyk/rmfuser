@@ -1,5 +1,19 @@
+from .fusion import Fusion
+
 from ..states import StateMeasured, State
 from ..sensor import SensorOutputDict
+
+AVAILABLE_DECISION_CONFIGS = ["belief_interval", "belief", "plausibility", "fused_mass"]
+
+
+class DSTFusion(Fusion):
+    def __init__(self, environment_states, decision_criterion : str):
+        assert decision_criterion in AVAILABLE_DECISION_CONFIGS, \
+            f"decision criterion (`{decision_criterion}`) is not among {AVAILABLE_DECISION_CONFIGS}"
+        super().__init__(environment_states)
+
+    def run_fusion(self, sensor_outputs : list[SensorOutputDict]):
+        return dempster_shafer_fusing_full_outputs(sensor_outputs, self.env_states)
 
 
 class StateMeasured_with_BeliefInterval(StateMeasured):
