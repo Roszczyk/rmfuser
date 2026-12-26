@@ -71,30 +71,3 @@ class Metric:
         value_measured = self.measuring_function(current_state, self.previous_value)
         self.previous_value = value_measured
         return value_measured
-
-###############################
-###     TESTING SECTION     ###
-###############################
-if __name__ == "__main__":
-    import time
-    states = [State("X", 0.6), State("notX", 0.4)]
-    env = Environment(states, 5)
-    print(env.get_current_state().name)
-    print(env.get_current_state().name)
-    print(env.get_current_state().name)
-    print(env.get_current_state().name)
-    time.sleep(5)
-    print(env.get_current_state().name)
-    print(env.get_current_state().name)
-    print(env.get_current_state().name)
-    print(env.get_current_state().name)
-    env = Environment(states)
-    print(env.get_current_state().name)
-    env.change_state()
-    print(env.get_current_state().name)
-    env.change_state()
-    print(env.get_current_state().name)
-    env.change_state("X")
-    print(env.get_current_state().name)
-    env.change_state("notX")
-    print(env.get_current_state().name)
