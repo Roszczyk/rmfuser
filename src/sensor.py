@@ -164,22 +164,33 @@ class BoundingBox:
         return x_vec * y_vec
 
 class ComputerVision(Sensor):
+    def __init__(self, name : str, get_results_function : function[[Environment], list[StateMeasured]],
+                 states : list[StateMeasured]):
+        super().__init__(name, states)
+        self.function = get_results_function
+
+    def get_states_probabilities(self, environment : Environment) -> list[StateMeasured]:
+        return self.function(environment)
+
+
+class ComputerVisionLegacy(ComputerVision):
     def __init__(self, name : str, acquire_bounding_boxes : function[[Environment], list[BoundingBox]], 
                  analyze_bounding_boxes : function[[list[BoundingBox]], list[StateMeasured]], 
                  states : list[StateMeasured]):
-        super().__init__(name, states)
         # measurement
         self.acquire_bb = acquire_bounding_boxes
         self.analyze_bb = analyze_bounding_boxes
+
+        def get_results_function(environment : Environment):
+            return self.analyze_bb(self.acquire_bb(environment))
+        
+        super().__init__(name, get_results_function, states)
 
     def get_bounding_boxes(self, environment : Environment) -> list[BoundingBox]:
         return self.acquire_bb(environment)
 
     def analyze_bounding_boxes(self, bounding_boxes : list[BoundingBox]) -> list[StateMeasured]:
         return self.analyze_bb(bounding_boxes)
-
-    def get_states_probabilities(self, environment : Environment) -> list[StateMeasured]:
-        return self.analyze_bounding_boxes(self.get_bounding_boxes(environment))
 
 ################################
 #######  SIMPLE SENSOR   #######
